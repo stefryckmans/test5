@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+             x:Class="BarkBuddy.Views.Register.RegisterStep3View">
+
+    <VerticalStackLayout Grid.Row="1" Padding="40, 20" x:Name="pageOneVerticalStackLayout" BackgroundColor="White">
+
+        <HorizontalStackLayout Padding="40, 10, 40, 30" Spacing="10" HorizontalOptions="Center">
+            <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource Primary}"/>
+            <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource Primary}"/>
+            <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource Primary}"/>
+            <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource SoftGray}"/>
+            <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource SoftGray}"/>
+            <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource SoftGray}"/>
+            <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource SoftGray}"/>
+            <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource SoftGray}"/>
+            <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource SoftGray}"/>
+        </HorizontalStackLayout>
+
+        <VerticalStackLayout Spacing="20">
+            <Label Text="Profile Setup" Style="{StaticResource TitleDarkGray}" HorizontalOptions="Center"/>
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="BirthDate" FontAttributes="Bold"/>
+                <Border Style="{StaticResource BorderEntry}" HeightRequest="35">
+                    <FlexLayout JustifyContent="SpaceBetween">
+                        <Label Text="{Binding Source={x:Reference birthdateDatePicker}, Path=Date, StringFormat='{}{0:yyyy-MM-dd}'}"
+                                    VerticalOptions="Center" />
+
+                        <Image Source="{mi:FontAwesomeSolid Icon=Calendar, IconColor={StaticResource Gray}, IconSize=25, FontOverride=True}"  Aspect="Center" ZIndex="3" >
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer NumberOfTapsRequired="1" Tapped="FocusDatePicker">
+
+                                </TapGestureRecognizer>
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </FlexLayout>
+                </Border>
+
+                <DatePicker x:Name="birthdateDatePicker"
+                                IsVisible="False" Opacity="1" TextColor="Black" Date="{Binding BirthDate}"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Location" FontAttributes="Bold"/>
+                <Border Style="{StaticResource BorderEntry}" HeightRequest="35">
+                    <FlexLayout JustifyContent="SpaceBetween">
+                        <Label  VerticalOptions="Center" Text="{Binding Source={x:Reference locationPicker}, Path=SelectedItem}" />
+                        <Image Source="{mi:FontAwesomeSolid Icon=ArrowDown, FontOverride=True, IconColor={StaticResource Gray}, IconSize=25}" Aspect="Center" HorizontalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer NumberOfTapsRequired="1" Tapped="FocusLocationPicker_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Picker x:Name="locationPicker" IsVisible="False" SelectedItem="{Binding Location}">
+                            <Picker.Items>
+                                <x:String>3600, Genk</x:String>
+                                <x:String>3500, Hasselt</x:String>
+                                <x:String>3520, Zonhoven</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </FlexLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Bio" FontAttributes="Bold"/>
+                <Label Text="Describe the bond with your dog" Style="{StaticResource HighlightedSmallText}"/>
+                <Border Style="{StaticResource BorderEntry}" Padding="15">
+                    <Editor HeightRequest="80" HorizontalTextAlignment="Center" MaxLength="100" VerticalTextAlignment="Center" Text="{Binding Bio}">
+
+                    </Editor>
+                </Border>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentView>

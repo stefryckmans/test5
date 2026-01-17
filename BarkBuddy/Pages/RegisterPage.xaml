@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BarkBuddy.Pages.RegisterPage"
+             xmlns:local="clr-namespace:BarkBuddy.Views.Register"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+             xmlns:models="clr-namespace:BarkBuddy.Models"
+             xmlns:converters="clr-namespace:BarkBuddy.Converters"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+        <converters:BoolToOpacityConverter x:Key="BoolToOpacity"/>
+        <converters:InverseBoolConverter x:Key="InverseBool"/>
+        <converters:BoolToYesOrNo x:Key="BoolToYesOrNo"/>
+    </ContentPage.Resources>
+
+    <Grid BackgroundColor="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="200"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="70"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource LinearBlueGradient}"  StrokeThickness="0" HeightRequest="200">
+            <HorizontalStackLayout HeightRequest="140" HorizontalOptions="End" VerticalOptions="End" >
+                <Label Text="{mi:FontAwesomeSolid Icon=Paw, FontOverride=True, IconSize=80, IconColor=White}" VerticalOptions="End" Rotation="-25" Margin="15"/>
+                <mi:MauiIcon Icon="{mi:FontAwesomeSolid Icon=Paw, IconSize=80, IconColor=White}" VerticalOptions="Start" Rotation="25" Margin="15"/>
+            </HorizontalStackLayout>
+        </Border>
+
+        <Border Grid.Row="1" StrokeThickness="0">
+            <ScrollView x:Name="registerStepContainer">
+                <ContentView x:Name="registerStepView" Content="{Binding ActiveView}"/>
+            </ScrollView>
+        </Border>
+
+        <FlexLayout Grid.Row="2" Padding="20, 10" JustifyContent="SpaceBetween" HeightRequest="70">
+            <Button x:Name="backButton" Text="Back" WidthRequest="100" 
+                    Style="{StaticResource BaseButton}" 
+                    Clicked="OnSwitchPageButtonClicked" 
+                    Opacity="{Binding CanGoBack, Converter={StaticResource BoolToOpacity}}" 
+                    InputTransparent="{Binding CanGoBack, Converter={StaticResource InverseBool}}">
+            </Button>
+                    
+            <Button x:Name="nextButton" Text="Next" WidthRequest="100" 
+                    Style="{StaticResource BaseButton}" 
+                    Clicked="OnSwitchPageButtonClicked"
+                    Opacity="{Binding CanGoNext, Converter={StaticResource BoolToOpacity}}" 
+                    InputTransparent="{Binding CanGoNext, Converter={StaticResource InverseBool}}"
+                    />
+        </FlexLayout>
+
+    </Grid>
+</ContentPage>
+

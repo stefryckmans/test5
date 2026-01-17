@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:HomePageComponents="clr-namespace:BarkBuddy.Views.HomePage.Components"
+             x:Class="BarkBuddy.Views.HomePage.DiscoverView"
+             Padding="10"
+             BackgroundColor="{StaticResource SoftGray}">
+
+    <Border Stroke="Transparent" StrokeThickness="0" BackgroundColor="White">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="15"/>
+        </Border.StrokeShape>
+        <AbsoluteLayout>
+            <HomePageComponents:DogCardView BindingContext="{Binding VisibleDogCards[2]}" AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All"/>
+            <HomePageComponents:DogCardView BindingContext="{Binding VisibleDogCards[1]}" AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All"/>
+            <HomePageComponents:DogCardView BindingContext="{Binding VisibleDogCards[0]}" AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All"/>
+        </AbsoluteLayout>
+    </Border>
+
+</ContentView>

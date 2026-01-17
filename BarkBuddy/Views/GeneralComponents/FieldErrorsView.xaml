@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BarkBuddy.Views.GeneralComponents.FieldErrorsView">
+
+    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Errors}">
+        <BindableLayout.ItemTemplate>
+            <DataTemplate>
+                <HorizontalStackLayout Spacing="5">
+                    <Label Text="{Binding Field, StringFormat='* {0}'}" TextColor="Red"/>
+                    <Label Text="{Binding Message}" TextColor="Red"/>
+                </HorizontalStackLayout>
+            </DataTemplate>
+        </BindableLayout.ItemTemplate>
+    </VerticalStackLayout>
+    
+</ContentView>

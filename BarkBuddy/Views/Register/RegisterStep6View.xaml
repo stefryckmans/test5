@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+             xmlns:converters="clr-namespace:BarkBuddy.Converters"
+             xmlns:components="clr-namespace:BarkBuddy.Views.Register"
+             x:Class="BarkBuddy.Views.Register.RegisterStep6View">
+
+    <ContentView.Resources>
+        <converters:BoolToYesOrNo x:Key="BoolToYesOrNo"/>
+        <converters:DoubleToIntConverter x:Key="DoubleToInt"/>
+        <converters:StringToInt x:Key="StringToInt"/>
+    </ContentView.Resources>
+
+    <VerticalStackLayout Padding="40, 20" x:Name="pageOneVerticalStackLayout" BackgroundColor="White">
+
+        <HorizontalStackLayout Padding="40, 10, 40, 30" Spacing="10" HorizontalOptions="Center">
+            <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource Primary}"/>
+            <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource Primary}"/>
+            <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource Primary}"/>
+            <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource Primary}"/>
+            <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource Primary}"/>
+            <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource Primary}"/>
+            <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource Primary}"/>
+            <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource Primary}"/>
+            <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource Primary}"/>
+        </HorizontalStackLayout>
+
+        <VerticalStackLayout Spacing="20">
+            <Label Text="Buddy Setup" Style="{StaticResource TitleDarkGray}" HorizontalOptions="Center"/>
+            <Label Text="Personal information" Style="{StaticResource HighlightedSmallText}" HorizontalOptions="Center"/>
+
+            <VerticalStackLayout Spacing="10">
+                <FlexLayout JustifyContent="SpaceBetween">
+                    <Label Text="Energy" FontAttributes="Bold"/>
+                    <HorizontalStackLayout Spacing="10">
+                        <BindableLayout.ItemsSource>
+                            <x:Array Type="{x:Type x:Int16}">
+                                <x:Int16>1</x:Int16>
+                                <x:Int16>2</x:Int16>
+                                <x:Int16>3</x:Int16>
+                                <x:Int16>4</x:Int16>
+                                <x:Int16>5</x:Int16>
+                            </x:Array>
+                        </BindableLayout.ItemsSource>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <FlexLayout>
+                                    <Label Text="{mi:FontAwesomeSolid Icon=Bone, IconSize=20, IconColor={StaticResource Gray}}" Rotation="-50"/>
+                                </FlexLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                </FlexLayout>
+                <Border Style="{StaticResource BorderEntry}" HeightRequest="35">
+                    <FlexLayout JustifyContent="SpaceBetween">
+                        <Label  VerticalOptions="Center" Text="{Binding Source={x:Reference dogEnergyPicker}, Path=SelectedItem}" />
+                        <Image Source="{mi:FontAwesomeSolid Icon=ArrowDown, FontOverride=True, IconColor={StaticResource Gray}, IconSize=25}" Aspect="Center" HorizontalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer NumberOfTapsRequired="1" Tapped="FocusEnergyPicker_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+
+                        <Picker x:Name="dogEnergyPicker" IsVisible="False" SelectedItem="{Binding DogEnergy}">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:Int32}">
+                                    <x:Int32>1</x:Int32>
+                                    <x:Int32>2</x:Int32>
+                                    <x:Int32>3</x:Int32>
+                                    <x:Int32>4</x:Int32>
+                                    <x:Int32>5</x:Int32>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </FlexLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Favorite activity" FontAttributes="Bold"/>
+                <Border Style="{StaticResource BorderEntry}">
+                    <Entry />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Good with kids" FontAttributes="Bold"/>
+                <Border Style="{StaticResource BorderEntry}" HeightRequest="35">
+                    <FlexLayout JustifyContent="SpaceBetween">
+                        <Label  VerticalOptions="Center" Text="{Binding Source={x:Reference kidsPicker}, Path=SelectedItem}" />
+                        <Image Source="{mi:FontAwesomeSolid Icon=ArrowDown, FontOverride=True, IconColor={StaticResource Gray}, IconSize=25}" Aspect="Center" HorizontalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer NumberOfTapsRequired="1" Tapped="FocusKidsPicker_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Picker x:Name="kidsPicker" IsVisible="False" SelectedItem="{Binding DogGoodWithKids, Converter={StaticResource BoolToYesOrNo}}">
+                            <Picker.Items>
+                                <x:String>Yes</x:String>
+                                <x:String>No</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </FlexLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Good with animals" FontAttributes="Bold"/>
+                <Border Style="{StaticResource BorderEntry}" HeightRequest="35">
+                    <FlexLayout JustifyContent="SpaceBetween">
+                        <Label  VerticalOptions="Center" Text="{Binding Source={x:Reference animalPicker}, Path=SelectedItem}" />
+                        <Image Source="{mi:FontAwesomeSolid Icon=ArrowDown, FontOverride=True, IconColor={StaticResource Gray}, IconSize=25}" Aspect="Center" HorizontalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer NumberOfTapsRequired="1" Tapped="FocusAnimalPicker_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Picker x:Name="animalPicker" IsVisible="False" SelectedItem="{Binding DogGoodWithAnimals, Converter={StaticResource BoolToYesOrNo}}">
+                            <Picker.Items>
+                                <x:String>Yes</x:String>
+                                <x:String>No</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </FlexLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Bio" FontAttributes="Bold"/>
+                <Label Text="Describe your dog's personality" Style="{StaticResource HighlightedSmallText}"/>
+                <Border Style="{StaticResource BorderEntry}" Padding="15">
+                    <Editor HeightRequest="80" HorizontalTextAlignment="Center" MaxLength="100" VerticalTextAlignment="Center" Text="{Binding DogBio}">
+
+                    </Editor>
+                </Border>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+        
+    </VerticalStackLayout>
+
+</ContentView>

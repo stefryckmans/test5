@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+             x:Class="BarkBuddy.Pages.HomePage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="70"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <ScrollView x:Name="viewContainerVerticalStackLayout" Grid.Row="0" VerticalOptions="Fill">
+            <ContentView x:Name="contentView"/>
+        </ScrollView>
+
+        <Border Grid.Row="1" Stroke="Transparent" BackgroundColor="{StaticResource PageBackgroundColor}">
+            <FlexLayout BindableLayout.ItemsSource="{Binding Tabs}" Direction="Row" JustifyContent="SpaceEvenly">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="0, 5" Stroke="Transparent" WidthRequest="70">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer NumberOfTapsRequired="1" Tapped="OnTabTapped" CommandParameter="{Binding}"/>
+                            </Border.GestureRecognizers>
+                            <Border Stroke="Transparent" Padding="0, 7" >
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="15"/>
+                                </Border.StrokeShape>
+                                <FlexLayout Direction="Column" JustifyContent="SpaceBetween" AlignItems="Center" >
+                                    <Label Text="{mi:FontAwesomeSolid Icon={Binding TabIcon}, IconSize=20, FontOverride=True, IconColor={Binding TabColor}}"/>
+                                    <Label Text="{Binding Title}" FontSize="{StaticResource SmallText}" TextColor="{Binding TabColor}"/>
+                                </FlexLayout>
+                            </Border>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+        </Border>
+    </Grid>
+    
+</ContentPage>

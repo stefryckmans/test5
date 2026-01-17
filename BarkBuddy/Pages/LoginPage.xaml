@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BarkBuddy.Pages.LoginPage"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+             xmlns:components="clr-namespace:BarkBuddy.Views.GeneralComponents">
+    <Grid RowSpacing="40" BackgroundColor="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="200"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource LinearBlueGradient}"  StrokeThickness="0" HeightRequest="200">
+            <HorizontalStackLayout HeightRequest="140" HorizontalOptions="End" VerticalOptions="End" >
+                <Label Text="{mi:FontAwesomeSolid Icon=Paw, FontOverride=True, IconSize=80, IconColor=White}" VerticalOptions="End" Rotation="-25" Margin="15"/>
+                <mi:MauiIcon Icon="{mi:FontAwesomeSolid Icon=Paw, IconSize=80, IconColor=White}" VerticalOptions="Start" Rotation="25" Margin="15"/>
+            </HorizontalStackLayout>
+        </Border>
+        
+        <VerticalStackLayout Grid.Row="1" Spacing="40" Padding="40, 0">
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="20">
+                <Label Text="Welcome to BarkBuddy" HorizontalTextAlignment="Center" Style="{StaticResource TitleDarkGray}"></Label>
+                <Label Text="Sign in" HorizontalTextAlignment="Center" Style="{StaticResource HighlightedSmallText}"></Label>
+            </VerticalStackLayout>
+            <VerticalStackLayout Spacing="10" >
+                <Border Style="{StaticResource BorderEntrySelected}">
+                    <Entry Placeholder="Email"></Entry>
+                </Border>
+                <Border Style="{StaticResource BorderEntry}">
+                    <Entry Placeholder="Password"></Entry>
+                </Border>
+                <Label HorizontalOptions="End" Text="Forgot your password?" Style="{StaticResource HighlightedSmallText}"></Label>
+                <components:FieldErrorsView/>
+            </VerticalStackLayout>
+            <VerticalStackLayout Spacing="10">
+                <Button Text="Continue" Style="{StaticResource BaseButton}" Command="{Binding LoginCommand}"></Button>
+                <Label Text="Create new account" HorizontalTextAlignment="Center" Style="{StaticResource HighlightedSmallText}" TextColor="{StaticResource DarkGray}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer NumberOfTapsRequired="1" Command="{Binding GoToRegisterPageCommand}"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </VerticalStackLayout>
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Or continue with" Style="{StaticResource HighlightedSmallText}" HorizontalOptions="Center"></Label>
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+                    <mi:MauiIcon Icon="{mi:FontAwesomeBrand Icon=Google}" IconSize="30" IconColor="{StaticResource Gray}"></mi:MauiIcon>
+                    <mi:MauiIcon Icon="{mi:FontAwesomeBrand Icon=Facebook}" IconSize="30" IconColor="{StaticResource Gray}"></mi:MauiIcon>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

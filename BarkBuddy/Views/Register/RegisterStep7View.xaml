@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+             xmlns:components="clr-namespace:BarkBuddy.Views.GeneralComponents"
+             x:Class="BarkBuddy.Views.Register.RegisterStep7View">
+
+    <Border StrokeThickness="0" VerticalOptions="Fill" Padding="20, 0">
+        <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+            <Label Text="All Done!" Style="{StaticResource TitleDarkGray}" HorizontalOptions="Center" />
+            <Label Text="You can now head over to the home page" HorizontalOptions="Center" />
+            <Button Text="Continue" Style="{StaticResource BaseButton}" Margin="0, 30" Command="{Binding GoToHomePageCommand}"/>
+            <components:FieldErrorsView/>
+        </VerticalStackLayout>
+    </Border>
+
+</ContentView>

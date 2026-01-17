@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+             xmlns:converts="clr-namespace:BarkBuddy.Converters"
+             xmlns:components="clr-namespace:BarkBuddy.Views.Register"
+             x:Class="BarkBuddy.Views.Register.RegisterStep5View">
+
+    <ContentView.Resources>
+        <converts:BoolToYesOrNo x:Key="BoolToYesOrNo"/>
+        <converts:DoubleToIntConverter x:Key="DoubleToInt"/>
+    </ContentView.Resources>
+
+        <VerticalStackLayout Padding="40, 20" x:Name="pageOneVerticalStackLayout" BackgroundColor="White">
+
+            <HorizontalStackLayout Padding="40, 10, 40, 30" Spacing="10" HorizontalOptions="Center">
+                <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource Primary}"/>
+                <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource Primary}"/>
+                <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource Primary}"/>
+                <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource Primary}"/>
+                <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource Primary}"/>
+                <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource Primary}"/>
+                <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource Primary}"/>
+                <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource SoftGray}"/>
+                <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource SoftGray}"/>
+            </HorizontalStackLayout>
+
+            <VerticalStackLayout Spacing="20">
+                <Label Text="Buddy Setup" Style="{StaticResource TitleDarkGray}" HorizontalOptions="Center"/>
+                <Label Text="Personal information" Style="{StaticResource HighlightedSmallText}" HorizontalOptions="Center"/>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Name" FontAttributes="Bold"/>
+                    <Border Style="{StaticResource BorderEntry}" HeightRequest="35">
+                        <Entry Text="{Binding DogName}"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="BirthDate" FontAttributes="Bold"/>
+                    <Border Style="{StaticResource BorderEntry}" HeightRequest="35">
+                        <FlexLayout JustifyContent="SpaceBetween">
+
+                            <Label Text="{Binding Source={x:Reference birthdateDatePicker}, Path=Date, StringFormat='{}{0:yyyy-MM-dd}'}"
+                                    VerticalOptions="Center" />
+
+                            <Image Source="{mi:FontAwesomeSolid Icon=Calendar, IconColor={StaticResource Gray}, IconSize=25, FontOverride=True}"  Aspect="Center" ZIndex="3" >
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="1" Tapped="FocusDatePicker">
+
+                                    </TapGestureRecognizer>
+                                </Image.GestureRecognizers>
+                            </Image>
+                        </FlexLayout>
+                    </Border>
+
+                    <DatePicker x:Name="birthdateDatePicker"
+                     IsVisible="False" Opacity="1" TextColor="Black" Date="{Binding DogBirthDate}"/>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Breed" FontAttributes="Bold"/>
+                    <Border Style="{StaticResource BorderEntry}" HeightRequest="35">
+                        <FlexLayout JustifyContent="SpaceBetween">
+                            <Label  VerticalOptions="Center" Text="{Binding Source={x:Reference breedPicker}, Path=SelectedItem}" />
+                            <Image Source="{mi:FontAwesomeSolid Icon=ArrowDown, FontOverride=True, IconColor={StaticResource Gray}, IconSize=25}" Aspect="Center" HorizontalOptions="Center">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="1" Tapped="FocusBreedPicker_Tapped"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                            
+                        <Picker x:Name="breedPicker" 
+                                IsVisible="False" 
+                                SelectedItem="{Binding DogBreed}" 
+                                ItemsSource="{Binding DogBreeds}" 
+                                ItemDisplayBinding="{Binding .}"/>
+                            
+                    </FlexLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Gender" FontAttributes="Bold"/>
+                    <Border Style="{StaticResource BorderEntry}" HeightRequest="35">
+                        <FlexLayout JustifyContent="SpaceBetween">
+                            <Label  VerticalOptions="Center" Text="{Binding Source={x:Reference genderPicker}, Path=SelectedItem}" />
+                            <Image Source="{mi:FontAwesomeSolid Icon=ArrowDown, FontOverride=True, IconColor={StaticResource Gray}, IconSize=25}" Aspect="Center" HorizontalOptions="Center">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="1" Tapped="FocusGenderPicker_Tapped"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                        <Picker x:Name="genderPicker" 
+                                IsVisible="False" 
+                                SelectedItem="{Binding DogGender}" 
+                                ItemsSource="{Binding DogGenders}" 
+                                ItemDisplayBinding="{Binding .}"/>
+
+                    </FlexLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10">
+                <FlexLayout JustifyContent="SpaceBetween">
+                    <Label Text="Weight" FontAttributes="Bold"/>
+                    <Label Text="{Binding Source={x:Reference weightSlider}, Path=Value, StringFormat='{0} grams'}"/>
+                </FlexLayout>
+                <Border Style="{StaticResource BorderEntry}">
+                    <Slider Maximum="10000" x:Name="weightSlider" Value="{Binding DogWeight, Converter={StaticResource DoubleToInt}}">
+
+                    </Slider>
+                </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Size" FontAttributes="Bold"/>
+                    <Border Style="{StaticResource BorderEntry}" HeightRequest="35">
+                        <FlexLayout JustifyContent="SpaceBetween">
+                            <Label  VerticalOptions="Center" Text="{Binding Source={x:Reference sizePicker}, Path=SelectedItem}" />
+                            <Image Source="{mi:FontAwesomeSolid Icon=ArrowDown, FontOverride=True, IconColor={StaticResource Gray}, IconSize=25}" Aspect="Center" HorizontalOptions="Center">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="1" Tapped="FocusSizePicker_Tapped"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                            
+                        <Picker x:Name="sizePicker" 
+                                IsVisible="False" 
+                                SelectedItem="{Binding DogSize}"
+                                ItemsSource="{Binding DogSizes}"
+                                ItemDisplayBinding="{Binding .}"/>
+
+                    </FlexLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Vaccinated" FontAttributes="Bold"/>
+                    <Border Style="{StaticResource BorderEntry}" HeightRequest="35">
+                        <FlexLayout JustifyContent="SpaceBetween">
+                            <Label  VerticalOptions="Center" Text="{Binding Source={x:Reference vaccinatedPicker}, Path=SelectedItem}" />
+                            <Image Source="{mi:FontAwesomeSolid Icon=ArrowDown, FontOverride=True, IconColor={StaticResource Gray}, IconSize=25}" Aspect="Center" HorizontalOptions="Center">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="1" Tapped="FocusVaccinatedPicker_Tapped"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                            <Picker x:Name="vaccinatedPicker" IsVisible="False" SelectedItem="{Binding DogVaccinated, Converter={StaticResource BoolToYesOrNo}}">
+                                <Picker.Items>
+                                    <x:String>Yes</x:String>
+                                    <x:String>No</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </FlexLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Siblings" FontAttributes="Bold"/>
+                    <Border Style="{StaticResource BorderEntry}" HeightRequest="35">
+                        <FlexLayout JustifyContent="SpaceBetween">
+                            <Label  VerticalOptions="Center" Text="{Binding Source={x:Reference siblingsPicker}, Path=SelectedItem}" />
+                            <Image Source="{mi:FontAwesomeSolid Icon=ArrowDown, FontOverride=True, IconColor={StaticResource Gray}, IconSize=25}" Aspect="Center" HorizontalOptions="Center">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="1" Tapped="FocusSiblingsPicker_Tapped"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                        <Picker x:Name="siblingsPicker" IsVisible="False" SelectedItem="{Binding DogSiblings, Converter={StaticResource BoolToYesOrNo}}">
+                                <Picker.Items>
+                                    <x:String>Yes</x:String>
+                                    <x:String>No</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </FlexLayout>
+                    </Border>
+                </VerticalStackLayout>
+                
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    
+</ContentView>

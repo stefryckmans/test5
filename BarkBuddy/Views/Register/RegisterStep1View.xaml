@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+             x:Class="BarkBuddy.Views.Register.RegisterStep1View">
+
+    <VerticalStackLayout Spacing="30" Padding="40, 0"  x:Name="pageOneVerticalStackLayout">
+
+        <VerticalStackLayout HorizontalOptions="Center" >
+            <Label Text="Welcome to BarkBuddy" HorizontalTextAlignment="Center" Style="{StaticResource TitleDarkGray}"></Label>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="20">
+            <Border Style="{StaticResource BorderEntrySelected}">
+                <Entry Placeholder="Firstname" Text="{Binding FirstName}"></Entry>
+            </Border>
+            <Border Style="{StaticResource BorderEntry}">
+                <Entry Placeholder="Lastname" Text="{Binding LastName}"></Entry>
+            </Border>
+            <Border Style="{StaticResource BorderEntry}">
+                <Entry Placeholder="Email" Text="{Binding Email}"></Entry>
+            </Border>
+            <Border Style="{StaticResource BorderEntry}">
+                <Entry Placeholder="Password" IsPassword="True" Text="{Binding Password}"></Entry>
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Already have a account?" HorizontalTextAlignment="Center" Style="{StaticResource HighlightedSmallText}" TextColor="{StaticResource DarkGray}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer NumberOfTapsRequired="1" Command="{Binding GoToLoginPageCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="5">
+            <Label Text="Or sign up with" Style="{StaticResource HighlightedSmallText}" HorizontalOptions="Center"></Label>
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+                <mi:MauiIcon Icon="{mi:FontAwesomeBrand Icon=Google}" IconSize="30" IconColor="{StaticResource Gray}"></mi:MauiIcon>
+                <mi:MauiIcon Icon="{mi:FontAwesomeBrand Icon=Facebook}" IconSize="30" IconColor="{StaticResource Gray}"></mi:MauiIcon>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentView>

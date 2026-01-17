@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+             x:Class="BarkBuddy.Views.Register.RegisterStep2View">
+    
+
+
+    <Grid>
+        <VerticalStackLayout Grid.Row="0" Padding="40,20" x:Name="pageOneVerticalStackLayout" BackgroundColor="White">
+            <HorizontalStackLayout Padding="40,10,40,50" Spacing="10" HorizontalOptions="Center">
+                <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource Primary}"/>
+                <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource SoftGray}"/>
+                <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource SoftGray}"/>
+                <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource SoftGray}"/>
+                <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource SoftGray}"/>
+                <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource SoftGray}"/>
+                <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource SoftGray}"/>
+                <BoxView CornerRadius="10" WidthRequest="25" HeightRequest="2" BackgroundColor="{StaticResource SoftGray}"/>
+                <BoxView CornerRadius="10" WidthRequest="7" HeightRequest="7" BackgroundColor="{StaticResource SoftGray}"/>
+            </HorizontalStackLayout>
+
+            <VerticalStackLayout Spacing="30">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Profile Setup" HorizontalTextAlignment="Center" Style="{StaticResource TitleDarkGray}"/>
+                    <Label Text="Make your profile flourish" HorizontalTextAlignment="Center" Style="{StaticResource HighlightedMediumText}"/>
+                </VerticalStackLayout>
+
+                <Border HeightRequest="150" WidthRequest="150" StrokeThickness="0.1" Shadow="#30000000 0 7" BackgroundColor="White">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="100"/>
+                    </Border.StrokeShape>
+                    <Image x:Name="profileImage" VerticalOptions="End" HeightRequest="130" Aspect="AspectFill"
+                           Source="{Binding ProfilePicturePath}">
+                    </Image>
+                </Border>
+
+                <Label Text="Set your profile picture" TextColor="{StaticResource DarkGray}" HorizontalOptions="Center"/>
+                <Button Text="Upload picture (.jpeg)" Style="{StaticResource BaseButton}" HorizontalOptions="Fill" Command="{Binding ChooseUserPictureCommand}"/>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+        <AbsoluteLayout x:Name="uploadImageLayout" IsVisible="False"
+                    AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                    AbsoluteLayout.LayoutFlags="PositionProportional"
+                        HorizontalOptions="Fill" VerticalOptions="Fill">
+            <Border WidthRequest="250"  
+                    BackgroundColor="White"  
+                    Padding="10"
+                    AbsoluteLayout.LayoutBounds="0.5,0.5,250,100"
+                    AbsoluteLayout.LayoutFlags="PositionProportional"
+                    Stroke="Black"
+                    StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20"/>
+                </Border.StrokeShape>
+                
+                <FlexLayout x:Name="buttonFlexLayout" JustifyContent="SpaceEvenly" HorizontalOptions="Center" VerticalOptions="Center" Padding="15">
+                    <Button Style="{StaticResource BaseButton}" Text="{mi:FontAwesomeSolid Icon=Paperclip, IconColor={StaticResource SoftGray}, IconSize=20}" Clicked="ChoosePictureFile"/>
+                    <Button Style="{StaticResource BaseButton}" Text="{mi:FontAwesomeSolid Icon=CameraRetro, IconColor={StaticResource SoftGray}, IconSize=20}" Clicked="CapturePicture"/>
+                    <Button Style="{StaticResource BaseButton}" Text="Cancel" Clicked="OpenImagePickerOptionOnClicked"/>
+                </FlexLayout>
+            </Border>
+        </AbsoluteLayout>
+    </Grid>
+
+</ContentView>
